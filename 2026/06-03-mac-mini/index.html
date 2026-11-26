@@ -18,6 +18,9 @@
 <span class="line"><span style="color:#6F42C1">docker</span><span style="color:#032F62"> compose</span><span style="color:#032F62"> up</span><span style="color:#005CC5"> -d</span></span></code></pre>
 <p>总结起来就是毫无学习成本，且享受到更好的性能和更直观的 UI，可以给到夯。</p>
 <figure><a href="./images/orbstack.png" class="glightbox" data-gallery="article-images" data-fullsize-from-img="true"><img src="/_astro/orbstack.DVfEAKvW_HKvwS.webp" alt loading="lazy" decoding="async" width="1600" height="1101"></a></figure>
+<h2 id="ci">CI</h2>
+<p>我的一些个人工具和应用存储在一个 gitea 容器里，在 Mac mini 上部署了 gitea runner 为我的仓库提供一个 macOS 平台的持续集成构建机器。只要推送代码，就可以自动触发构建并滚动更新 <code>anyAppleOS</code> 的 binary 封装成 .ipa 或 .app，并通过侧载推送到家里其他的 <code>anyAppleOS</code> 设备上。现在有了 AI 加成，写这些配置和脚本实在太方便了。有了不限用量的本地 CI 后，想加什么功能只要和 codex 谈心几句，不一会家里的 Apple TV 或这台 Mac mini 就可以用上了。</p>
+<figure><a href="./images/ci.png" class="glightbox" data-gallery="article-images" data-fullsize-from-img="true"><img src="/_astro/ci.DYc1u80Y_2f9Mvv.webp" alt loading="lazy" decoding="async" width="2484" height="1586"></a></figure>
 <h2 id="ai">AI</h2>
 <p>还是提一下 AI，毕竟这是今年让 Mac mini 这台机器最出圈的地方。拜它所赐，我的 256GB Mac mini 已经绝版了，性价比更为突出。我在它上面部署了 Gemma 4 E4B，受丐版能运行的参数量限制，虽然世界知识、推理能力比较一般，但一些简单的翻译和总结还是可以完成的不错的。最近在尝试把它和我的 paperless 文档库、NAS 存储、HomeKit 结合起来，实现一个真正能接管家庭私密数据的数字助理。</p>
 <p>浩浩荡荡的龙虾热让 Mac mini 一度断货，虽然我认为只是低功耗 low profile 便于 always on 和作者 Peter Steinberger 熟悉 macOS 因而支持完善的缘故。不过，一个开放安全的 agent 框架、拥有严格沙盒权限管理模型的 OS、和一定的本地 LLM 推理算力，确实可能产生 AI 边缘计算的中枢形态设备。近日老黄的 RTX Spark 也是对这种形态的探索开端。一个持续运行的、没有 token 限制的 AI 边缘计算中枢，能够持续维持多模态的 context 记忆，低延迟高可靠地做出决策，同时所有的数据不会离开这台设备；这也许可以真正接管现实世界的工作流。</p>
@@ -51,4 +54,4 @@ const url = "https://xnth97.github.io/2026/06-03-mac-mini/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DaixOBT8.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
