@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Windows Dev Kit 2023 简要体验"><title>Windows Dev Kit 2023 简要体验 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/BaseLayout.BEYhlP0a.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><a class="brand" href="/" aria-label="NOWHERE"><span>NOWHERE</span></a><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2022年11月6日</p><p class="article-type">gears</p><h1>Windows Dev Kit 2023 简要体验</h1><div class="tag-row"><a href="/tags/gears/">gears</a></div></header><div class="prose"><p>今年 Build 大会上我软宣布了 <a href="https://www.youtube.com/watch?v=yICVNta8jMU">Project Volterra</a>，一个 arm64 架构的 Windows 开发机。作为前 Intel NUC 用户、并曾于 Windows 7 时代给家里装过 ITX 的 HTPC 的小尺寸主机爱好者，我迅速被它紧凑的设计和 ARM 架构吸引。收到机器一周多的时间，它替代了 Alienware R10 成为了我桌面上的主力机。以下是一些简要体验。</p>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Windows Dev Kit 2023 简要体验"><title>Windows Dev Kit 2023 简要体验 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/global.C0LDOkH1.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><div class="brand"><a href="/">NOWHERE</a></div><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2022年11月6日</p><p class="article-type">gears</p><h1>Windows Dev Kit 2023 简要体验</h1><div class="tag-row"><a href="/tags/gears/">gears</a></div></header><div class="prose"><p>今年 Build 大会上我软宣布了 <a href="https://www.youtube.com/watch?v=yICVNta8jMU">Project Volterra</a>，一个 arm64 架构的 Windows 开发机。作为前 Intel NUC 用户、并曾于 Windows 7 时代给家里装过 ITX 的 HTPC 的小尺寸主机爱好者，我迅速被它紧凑的设计和 ARM 架构吸引。收到机器一周多的时间，它替代了 Alienware R10 成为了我桌面上的主力机。以下是一些简要体验。</p>
 <h1 id="开箱">开箱</h1>
 <p>大概是非消费级产品缘故，包装极为简陋，一个硬纸壳快递盒就是全部包装了。Windows 而非 Surface 的 logo 清楚地显示出开发机的定位。</p>
 <figure><a href="./images/package.jpg" class="glightbox" data-gallery="article-images" data-fullsize-from-img="true"><img src="/_astro/package.BiNkpW11_ZNdN7k.webp" alt loading="lazy" decoding="async" width="1488" height="720"></a></figure>
@@ -29,7 +29,7 @@
 <p>虽然只是开发机，我还挺高兴巨硬愿意把这东西做出来的，而且设计和做工完全可以当一个消费级产品来卖。虽然 SoC 绝对性能不及 M1，但 32GB + 512GB 的良心搭配还是让它日常使用场景远远胜过比它贵出百刀的 Mac Mini，甚至还预装了 $199 的 Windows 11 Pro。对于我，它可以是一台摆在书房的开发机，可以是卧室里连接投影的 HTPC，可以是扔在车库里的低功耗服务器。但极高的能耗比、优雅紧凑的设计、齐全不阉割的接口、完全静音的体验，又让我觉得它甚至可以是一台适合绝大部分人的 daily driver。并不是所有人都需要/负担得起强大的塔式计算机或昂贵的 Mac，一个简单的 ARM 小盒子或许也可以带来新时代计算设备的普惠。</p>
 <blockquote>
 <p>本文使用 Windows Dev Kit 2023 撰写并发布</p>
-</blockquote></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script>(function(){const identifier = "/2022/11-06-windows-dev-kit/";
+</blockquote></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script data-astro-rerun>(function(){const identifier = "/2022/11-06-windows-dev-kit/";
 const title = "Windows Dev Kit 2023 简要体验";
 const url = "https://xnth97.github.io/2022/11-06-windows-dev-kit/";
 
@@ -40,7 +40,9 @@ const url = "https://xnth97.github.io/2022/11-06-windows-dev-kit/";
     this.language = 'zh_CN';
   };
 
-  if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
+  if (window.DISQUS?.reset) {
+    window.DISQUS.reset({ reload: true, config: window.disqus_config });
+  } else if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
     const script = document.createElement('script');
     script.src = 'https://xnth97.disqus.com/embed.js';
     script.async = true;
@@ -48,4 +50,4 @@ const url = "https://xnth97.github.io/2022/11-06-windows-dev-kit/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/Lightbox.astro_astro_type_script_index_0_lang.DhbXAzzI.js"></script></body></html>

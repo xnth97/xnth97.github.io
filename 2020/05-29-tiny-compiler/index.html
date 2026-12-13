@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用 Golang 撸一个玩具编译器"><title>用 Golang 撸一个玩具编译器 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/BaseLayout.BEYhlP0a.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><a class="brand" href="/" aria-label="NOWHERE"><span>NOWHERE</span></a><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2020年5月29日</p><p class="article-type">notes</p><h1>用 Golang 撸一个玩具编译器</h1><div class="tag-row"><a href="/tags/notes/">notes</a></div></header><div class="prose"><p>社畜以来每日搬砖，很久没有像读书时一样学习一些东西沉淀下了。最近在 GitHub 上看到 <a href="https://github.com/jamiebuilds/the-super-tiny-compiler">the-super-tiny-compiler</a> 这个项目，很喜欢它极简的设计和实现，也给了对编译原理一知半解的我一个从头再来的机会。个人感觉原项目用 JavaScript 抹去了一些实现细节的同时也模糊了具体的理解，故此用 Golang 学习与实现。</p>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用 Golang 撸一个玩具编译器"><title>用 Golang 撸一个玩具编译器 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/global.C0LDOkH1.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><div class="brand"><a href="/">NOWHERE</a></div><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2020年5月29日</p><p class="article-type">notes</p><h1>用 Golang 撸一个玩具编译器</h1><div class="tag-row"><a href="/tags/notes/">notes</a></div></header><div class="prose"><p>社畜以来每日搬砖，很久没有像读书时一样学习一些东西沉淀下了。最近在 GitHub 上看到 <a href="https://github.com/jamiebuilds/the-super-tiny-compiler">the-super-tiny-compiler</a> 这个项目，很喜欢它极简的设计和实现，也给了对编译原理一知半解的我一个从头再来的机会。个人感觉原项目用 JavaScript 抹去了一些实现细节的同时也模糊了具体的理解，故此用 Golang 学习与实现。</p>
 <h1 id="概述">概述</h1>
 <p>这里我们实现的玩具编译器是将 lisp 风格的代码转化为 C 语法，例如 <code>(add 2 (subtract 4 2))</code> 会被转化成 <code>add(2, subtract(4, 2));</code>。大部分现代编译器工作主要有三个过程：</p>
 <ul>
@@ -379,7 +379,7 @@
 <span class="line"><span style="color:#6F42C1">print</span><span style="color:#24292E">(</span><span style="color:#032F62">&quot;hello world&quot;</span><span style="color:#24292E">);</span></span></code></pre>
 <p>完整代码在<a href="https://github.com/xnth97/Data-Structure-Notes/blob/master/tiny-compiler-go/compiler.go">这里</a>。</p>
 <h1 id="总结">总结</h1>
-<p>虽然是个没有卵用的东西，不过从头撸的过程也能学习到现代编译器大致的工作原理。原项目 the-super-tiny-compiler 利用代码步步解释的形式也是让人耳目一新。另外 Golang 确实兼具 Python 易学的语法、强大的标准库和 C 的底层操作能力，比我想象的要香，看来可以当 gopher 了。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script>(function(){const identifier = "/2020/05-29-tiny-compiler/";
+<p>虽然是个没有卵用的东西，不过从头撸的过程也能学习到现代编译器大致的工作原理。原项目 the-super-tiny-compiler 利用代码步步解释的形式也是让人耳目一新。另外 Golang 确实兼具 Python 易学的语法、强大的标准库和 C 的底层操作能力，比我想象的要香，看来可以当 gopher 了。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script data-astro-rerun>(function(){const identifier = "/2020/05-29-tiny-compiler/";
 const title = "用 Golang 撸一个玩具编译器";
 const url = "https://xnth97.github.io/2020/05-29-tiny-compiler/";
 
@@ -390,7 +390,9 @@ const url = "https://xnth97.github.io/2020/05-29-tiny-compiler/";
     this.language = 'zh_CN';
   };
 
-  if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
+  if (window.DISQUS?.reset) {
+    window.DISQUS.reset({ reload: true, config: window.disqus_config });
+  } else if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
     const script = document.createElement('script');
     script.src = 'https://xnth97.disqus.com/embed.js';
     script.async = true;
@@ -398,4 +400,4 @@ const url = "https://xnth97.github.io/2020/05-29-tiny-compiler/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/Lightbox.astro_astro_type_script_index_0_lang.DhbXAzzI.js"></script></body></html>

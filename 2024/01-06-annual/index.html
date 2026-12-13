@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="2023 的年末复盘"><title>2023 的年末复盘 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/BaseLayout.BEYhlP0a.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><a class="brand" href="/" aria-label="NOWHERE"><span>NOWHERE</span></a><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2024年1月6日</p><p class="article-type">daily</p><h1>2023 的年末复盘</h1><div class="tag-row"><a href="/tags/daily/">daily</a><a href="/tags/annual/">annual</a></div></header><div class="prose"><p>去年立下的 flag “希望能回家摸摸我的猫”今年实现辣！</p>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="2023 的年末复盘"><title>2023 的年末复盘 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/global.C0LDOkH1.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><div class="brand"><a href="/">NOWHERE</a></div><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2024年1月6日</p><p class="article-type">daily</p><h1>2023 的年末复盘</h1><div class="tag-row"><a href="/tags/daily/">daily</a><a href="/tags/annual/">annual</a></div></header><div class="prose"><p>去年立下的 flag “希望能回家摸摸我的猫”今年实现辣！</p>
 <h1 id="大好事">大好事</h1>
 <h2 id="回国">回国</h2>
 <p>赞美三年大吃饱，时隔四年半我终于回国了。落地广州，好友夜宵接风，看着街上时近午夜仍然人头攒动烟火气十足，不能不说羡慕。回家后不免是和多年未见的父母亲友相聚，也终于又摸到了我的猫，对它来说四年半也是小半辈子已经过去了。刚回家时它笨笨的脑袋想不明白我是谁为什么能大摇大摆占据它的床，过了几天或许是想起来了或许只是习惯了，又会摆出小时候的姿势睥睨看我并不害怕了。</p>
@@ -51,7 +51,7 @@
 <h1 id="其他">其他</h1>
 <p>年初做了个 web app <a href="https://gamegrid.azurewebsites.net/">游戏生涯个人喜好表</a>突然火了，在<a href="https://www.yystv.cn/p/10453">游研社</a>和<a href="https://www.zhihu.com/question/583691939">知乎</a>都看到一些讨论，机核那几天也是满天飞还得到了西蒙的关注，算是一次神奇的经验。技术上随着访问量的暴涨，原来 Next.js + Azure B1 instance 越来越撑不住，甚至 QPS 过高超过了上游 API 的阈值，于是经历了 scale up、负载均衡、加 cache、用 Go 重写后端等操作，终于控制在一个响应时间和成本都能接受的程度。短短两周之内整个站子有 4500 万次请求、一百万 PV、峰值 300 QPS，一共向外发了 1.3TB 的数据。当然这泼天的富贵我是接不住的，过两周大家都玩过了流量也就消失了，不过仍然对我来说是一次非常有趣的经历。我在工地内部做了一次分享，因为整个项目是跑在 Azure 上的，Azure App Service 的弹性部署和云端与本地 VSCode 的深度集成给我留下了很深的印象。之后很多同事过来跟我说“你的项目很酷”，小小成就感。</p>
 <figure><a href="./images/ppt.png" class="glightbox" data-gallery="article-images" data-fullsize-from-img="true"><img src="/_astro/ppt.CE7LMecp_9Wxe7.webp" alt loading="lazy" decoding="async" width="1600" height="908"></a></figure>
-<p>总的来说今年还是生活上颇有收获的一年，职业上年底也做了跳出舒适圈的决定，希望新的一年继续加油叭。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script>(function(){const identifier = "/2024/01-06-annual/";
+<p>总的来说今年还是生活上颇有收获的一年，职业上年底也做了跳出舒适圈的决定，希望新的一年继续加油叭。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script data-astro-rerun>(function(){const identifier = "/2024/01-06-annual/";
 const title = "2023 的年末复盘";
 const url = "https://xnth97.github.io/2024/01-06-annual/";
 
@@ -62,7 +62,9 @@ const url = "https://xnth97.github.io/2024/01-06-annual/";
     this.language = 'zh_CN';
   };
 
-  if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
+  if (window.DISQUS?.reset) {
+    window.DISQUS.reset({ reload: true, config: window.disqus_config });
+  } else if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
     const script = document.createElement('script');
     script.src = 'https://xnth97.disqus.com/embed.js';
     script.async = true;
@@ -70,4 +72,4 @@ const url = "https://xnth97.github.io/2024/01-06-annual/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/Lightbox.astro_astro_type_script_index_0_lang.DhbXAzzI.js"></script></body></html>

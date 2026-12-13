@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="数字家庭二零二零"><title>数字家庭二零二零 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/BaseLayout.BEYhlP0a.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><a class="brand" href="/" aria-label="NOWHERE"><span>NOWHERE</span></a><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2020年11月3日</p><p class="article-type">gears</p><h1>数字家庭二零二零</h1><div class="tag-row"><a href="/tags/gears/">gears</a><a href="/tags/daily/">daily</a></div></header><div class="prose"><p>二零二零年，“家”成了一个空前重要的地方。既是栖身安居之处，也是丝竹案牍场所。有了自己的窝以后，近期趁着亚麻 Prime Day 搞了一堆东西，对家里进行一下数字化改造。</p>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="数字家庭二零二零"><title>数字家庭二零二零 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/global.C0LDOkH1.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><div class="brand"><a href="/">NOWHERE</a></div><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2020年11月3日</p><p class="article-type">gears</p><h1>数字家庭二零二零</h1><div class="tag-row"><a href="/tags/gears/">gears</a><a href="/tags/daily/">daily</a></div></header><div class="prose"><p>二零二零年，“家”成了一个空前重要的地方。既是栖身安居之处，也是丝竹案牍场所。有了自己的窝以后，近期趁着亚麻 Prime Day 搞了一堆东西，对家里进行一下数字化改造。</p>
 <h1 id="网络">网络</h1>
 <p>我家面积不大但共有三层，层高也不算低，势必要上 mesh 了。趁着打折，购入 Google Nest Wifi 套装，包含一个路由和两个 mesh point。其中 mesh point 有麦克风和扬声器，可以作为支持 Google assistant 的智能音箱使用。</p>
 <figure><a href="./images/nest-1.jpeg" class="glightbox" data-gallery="article-images" data-fullsize-from-img="true"><img src="/_astro/nest-1.D1liNi12_Z1Xrmkz.webp" alt loading="lazy" decoding="async" width="1400" height="1050"></a></figure>
@@ -61,7 +61,7 @@
 <figure><a href="./images/pm2.png" class="glightbox" data-gallery="article-images" data-fullsize-from-img="true"><img src="/_astro/pm2.DkOIBift_1zkoQ6.webp" alt loading="lazy" decoding="async" width="1444" height="310"></a></figure>
 <p>此外运行的服务还有 NextCloud（临时存储一些小文件）和 Netdata（监控板子运行情况），又写了一个无比简陋的导航页去快速进入各服务的管理界面。 目前树莓派 RAM 占用 40%，CPU 基本没什么波动，运行非常稳定。</p>
 <h1 id="结束">结束</h1>
-<p>以上就是近期我对家里进行的改造，希望明年有机会能多多走出家门吧。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script>(function(){const identifier = "/2020/11-03-digital-home/";
+<p>以上就是近期我对家里进行的改造，希望明年有机会能多多走出家门吧。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script data-astro-rerun>(function(){const identifier = "/2020/11-03-digital-home/";
 const title = "数字家庭二零二零";
 const url = "https://xnth97.github.io/2020/11-03-digital-home/";
 
@@ -72,7 +72,9 @@ const url = "https://xnth97.github.io/2020/11-03-digital-home/";
     this.language = 'zh_CN';
   };
 
-  if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
+  if (window.DISQUS?.reset) {
+    window.DISQUS.reset({ reload: true, config: window.disqus_config });
+  } else if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
     const script = document.createElement('script');
     script.src = 'https://xnth97.disqus.com/embed.js';
     script.async = true;
@@ -80,4 +82,4 @@ const url = "https://xnth97.github.io/2020/11-03-digital-home/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/Lightbox.astro_astro_type_script_index_0_lang.DhbXAzzI.js"></script></body></html>

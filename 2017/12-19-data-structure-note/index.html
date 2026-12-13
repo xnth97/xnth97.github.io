@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="数据结构笔记"><title>数据结构笔记 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/BaseLayout.BEYhlP0a.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><a class="brand" href="/" aria-label="NOWHERE"><span>NOWHERE</span></a><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2017年12月19日</p><p class="article-type">notes</p><h1>数据结构笔记</h1><div class="tag-row"><a href="/tags/notes/">notes</a></div></header><div class="prose"><p>这学期感觉 Terry 的 Data Structures for Application Developers 对我帮助巨大。毕竟非科班出身，很多概念都是一知半解。第一天上课的时候，Terry 掏出了一把小锤子，尝试用它干各种事情。大家哈哈大笑的时候，Terry 说，</p>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="数据结构笔记"><title>数据结构笔记 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/global.C0LDOkH1.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><div class="brand"><a href="/">NOWHERE</a></div><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2017年12月19日</p><p class="article-type">notes</p><h1>数据结构笔记</h1><div class="tag-row"><a href="/tags/notes/">notes</a></div></header><div class="prose"><p>这学期感觉 Terry 的 Data Structures for Application Developers 对我帮助巨大。毕竟非科班出身，很多概念都是一知半解。第一天上课的时候，Terry 掏出了一把小锤子，尝试用它干各种事情。大家哈哈大笑的时候，Terry 说，</p>
 <blockquote>
 <p>This is exactly what you are doing. You have lots of tools, but you always use ArrayList.</p>
 </blockquote>
@@ -807,7 +807,7 @@
 <span class="line"><span style="color:#24292E">}</span></span></code></pre>
 <p>在 Java <code>Collections</code> 框架的实现中，<code>PriorityQueue</code> 类就是使用最小堆实现的。因此，遍历一个优先队列不能保证元素的顺序（因为堆是部分有序的），必须要一个个出队才能获得正确的顺序。</p>
 <h1 id="小结">小结</h1>
-<p>以上就是几种基础的数据结构和它们的简单实现。不同数据结构由于设计和实现的不同，在看似相同的方法背后有着截然不同的原理和复杂度。在日常开发过程中，一定要根据业务需求选择合适的数据结构，合理利用系统资源，提高总体运行效率。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script>(function(){const identifier = "/2017/12-19-data-structure-note/";
+<p>以上就是几种基础的数据结构和它们的简单实现。不同数据结构由于设计和实现的不同，在看似相同的方法背后有着截然不同的原理和复杂度。在日常开发过程中，一定要根据业务需求选择合适的数据结构，合理利用系统资源，提高总体运行效率。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script data-astro-rerun>(function(){const identifier = "/2017/12-19-data-structure-note/";
 const title = "数据结构笔记";
 const url = "https://xnth97.github.io/2017/12-19-data-structure-note/";
 
@@ -818,7 +818,9 @@ const url = "https://xnth97.github.io/2017/12-19-data-structure-note/";
     this.language = 'zh_CN';
   };
 
-  if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
+  if (window.DISQUS?.reset) {
+    window.DISQUS.reset({ reload: true, config: window.disqus_config });
+  } else if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
     const script = document.createElement('script');
     script.src = 'https://xnth97.disqus.com/embed.js';
     script.async = true;
@@ -826,4 +828,4 @@ const url = "https://xnth97.github.io/2017/12-19-data-structure-note/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/Lightbox.astro_astro_type_script_index_0_lang.DhbXAzzI.js"></script></body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Cocoa 并发编程笔记"><title>Cocoa 并发编程笔记 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/BaseLayout.BEYhlP0a.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><a class="brand" href="/" aria-label="NOWHERE"><span>NOWHERE</span></a><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2017年3月18日</p><p class="article-type">coding</p><h1>Cocoa 并发编程笔记</h1><div class="tag-row"><a href="/tags/coding/">coding</a><a href="/tags/notes/">notes</a><a href="/tags/ios/">ios</a></div></header><div class="prose"><p>并发所描述的概念就是同时运行多个任务。这些任务可能是以在单核 CPU 上以分时的形式同时运行，也可能是在多核 CPU 上以真正的并行方式来运行。在 iOS / macOS 中，主要提供了 <code>pthread</code>, <code>NSThread</code>, <code>NSOperationQueue</code>, Grand Central Dispatch 和 <code>NSRunloop</code> 等方法实现并发编程。</p>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Cocoa 并发编程笔记"><title>Cocoa 并发编程笔记 - NOWHERE</title><link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/_astro/global.C0LDOkH1.css"></head><body class="post-page"><header class="site-nav"><div class="site-nav-inner"><div class="brand"><a href="/">NOWHERE</a></div><nav aria-label="Primary navigation"><a href="/tags/daily/">日常</a><a href="/tags/gears/">剁手</a><a href="/tags/notes/">笔记</a><a href="/tags/travel/">旅行</a><a href="/link/">友链</a><a href="/about/">关于我</a></nav></div></header><main class="article-page"><article class="post-article"><header class="article-header"><p class="article-kicker">2017年3月18日</p><p class="article-type">coding</p><h1>Cocoa 并发编程笔记</h1><div class="tag-row"><a href="/tags/coding/">coding</a><a href="/tags/notes/">notes</a><a href="/tags/ios/">ios</a></div></header><div class="prose"><p>并发所描述的概念就是同时运行多个任务。这些任务可能是以在单核 CPU 上以分时的形式同时运行，也可能是在多核 CPU 上以真正的并行方式来运行。在 iOS / macOS 中，主要提供了 <code>pthread</code>, <code>NSThread</code>, <code>NSOperationQueue</code>, Grand Central Dispatch 和 <code>NSRunloop</code> 等方法实现并发编程。</p>
 <h1 id="thread">Thread</h1>
 <p>线程（thread）是组成进程的子单元，操作系统的调度器可以对线程进行单独的调度。实际上，所有的并发编程 API 都是构建于线程之上的，包括 GCD 和操作队列。多线程可以在单核 CPU 上同时（或者至少看作同时）运行。操作系统将小的时间片分配给每一个线程，这样就能够让用户感觉到有多个任务在同时进行。如果 CPU 是多核的，那么线程就可以真正的以并发方式被执行，从而减少了完成某项操作所需要的总时间。</p>
 <p><code>pthread</code> 是 POSIX 的线程标准，但写起代码比较复杂。<code>NSThread</code> 是 Objective-C 对 pthread 的封装（对应的 <code>Thread</code> 为 Swift 对 <code>pthread</code> 的封装），更便于在 Cocoa 环境下开发。常用的使用方法是创建一个线程对象，并调用它的 <code>start</code> 方法。可以通过检测线程的 <code>isFinished</code> 属性判断线程是否结束。</p>
@@ -120,7 +120,7 @@
 <p>另外还有一个方便的功能就是根据队列中 <code>Operation</code> 的优先级对其进行排序，这不同于 GCD 的队列优先级，它只影响当前队列中所有被调度的 <code>Operation</code> 的执行先后。如果需要进一步在除了 5 个标准的优先级以外对 <code>Operation</code> 的执行顺序进行控制的话，还可以通过 <code>addDependency</code> 方法在 <code>Operation</code> 之间指定依赖关系。对于需要明确的执行顺序时，操作依赖是非常强大的一个机制。它可以让你创建一些操作组，并确保这些操作组在依赖它们的操作被执行之前执行，或者在并发队列中以串行的方式执行操作。</p>
 <h1 id="runloop">RunLoop</h1>
 <p><code>RunLoop</code> 就是一组小的循环，在里面不断处理新的事件，比如 <code>RunLoop.main</code> 与主线程相关负责处理 UI 事件、计时器以及其它内核相关事件。每个 <code>RunLoop</code> 都和一个线程相关（一一对应）。</p>
-<p><code>RunLoop</code> 可以运行在不同的模式中，每种模式都定义了一组事件，供 <code>RunLoop</code> 做出响应，比如 <code>RunLoop.main</code> 暂时性的将某个任务优先执行。一个典型的栗子是 iOS 的滚动，在进行滚动时为保证流畅 <code>RunLoop</code> 并不是运行在默认模式中，因此其他任务（计时器、UI 更新）并不会被 <code>RunLoop</code> 响应。如果需要，则要设置 <code>NSRunLoopCommonModes</code> 的模式并添加到 <code>RunLoop</code> 中。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script>(function(){const identifier = "/2017/03-18-cocoa-concurrency/";
+<p><code>RunLoop</code> 可以运行在不同的模式中，每种模式都定义了一组事件，供 <code>RunLoop</code> 做出响应，比如 <code>RunLoop.main</code> 暂时性的将某个任务优先执行。一个典型的栗子是 iOS 的滚动，在进行滚动时为保证流畅 <code>RunLoop</code> 并不是运行在默认模式中，因此其他任务（计时器、UI 更新）并不会被 <code>RunLoop</code> 响应。如果需要，则要设置 <code>NSRunLoopCommonModes</code> 的模式并添加到 <code>RunLoop</code> 中。</p></div><section class="article-comments" aria-label="评论"><div id="disqus_thread"></div></section><script data-astro-rerun>(function(){const identifier = "/2017/03-18-cocoa-concurrency/";
 const title = "Cocoa 并发编程笔记";
 const url = "https://xnth97.github.io/2017/03-18-cocoa-concurrency/";
 
@@ -131,7 +131,9 @@ const url = "https://xnth97.github.io/2017/03-18-cocoa-concurrency/";
     this.language = 'zh_CN';
   };
 
-  if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
+  if (window.DISQUS?.reset) {
+    window.DISQUS.reset({ reload: true, config: window.disqus_config });
+  } else if (!document.querySelector('script[data-disqus-shortname="xnth97"]')) {
     const script = document.createElement('script');
     script.src = 'https://xnth97.disqus.com/embed.js';
     script.async = true;
@@ -139,4 +141,4 @@ const url = "https://xnth97.github.io/2017/03-18-cocoa-concurrency/";
     script.setAttribute('data-timestamp', String(Date.now()));
     document.body.appendChild(script);
   }
-})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.FbPmbKEc.js"></script></body></html>
+})();</script></article></main><footer class="site-footer"><div><strong>NOWHERE</strong><span>一些碎碎念</span></div><p>Copyright © 2026 NOWHERE</p></footer><script type="module" src="/_astro/Lightbox.astro_astro_type_script_index_0_lang.DhbXAzzI.js"></script></body></html>
