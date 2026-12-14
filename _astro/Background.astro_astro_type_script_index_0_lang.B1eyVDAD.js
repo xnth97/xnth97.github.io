@@ -1,4 +1,4 @@
-import{t as e}from"./client.C5tmiID1.js";var t=`#define MOTION_RATE  1.0
+import{t as e}from"./client.DXdk2yY5.js";var t=`#define MOTION_RATE  1.0
 #define GLITTER  1.0
 #define BLOOM_GAIN   1.0
 #define RIBBON_GAIN  1.0
